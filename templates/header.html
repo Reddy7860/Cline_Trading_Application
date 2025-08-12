@@ -1,0 +1,17 @@
+<header class="navbar">
+  <img src="{{ url_for('static', filename='Logo.png') }}" class="logo" alt="Titania Logo" />
+  <nav class="nav-links">
+    <a href="#" class="{% if request.path == '/' %}active{% endif %}">AI Trading</a>
+    <a href="#" class="{% if request.path == '/stocks-advisor' %}active{% endif %}">Stocks Advisor</a>
+    <a href="#" class="{% if request.path == '/builder' %}active{% endif %}">Builder</a>
+    <a href="#" class="{% if request.path == '/backtesting' %}active{% endif %}">Backtesting</a>
+    <a href="#" class="{% if request.path == '/algo-performance' %}active{% endif %}">Algo Performance</a>
+    <a href="#" class="{% if request.path == '/orders-preview' %}active{% endif %}">Orders Preview</a>
+    <a href="/strategies" class="{% if request.path == '/strategies' %}active{% endif %}">Strategies</a>
+    <a href="/blog" class="{% if request.path == '/blog' %}active{% endif %}">Blog</a>
+    <a href="/contact" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a>
+    <a href="/volume-profile" class="{% if request.path == '/volume-profile' %}active{% endif %}">Stock Overview</a>
+    <a href="/faq" class="{% if request.path == '/faq' %}active{% endif %}">FAQ</a>
+    <a href="/company_overview" class="{% if request.path == '/company_overview' %}active{% endif %}">Company Overview</a>
+  </nav>
+</header>

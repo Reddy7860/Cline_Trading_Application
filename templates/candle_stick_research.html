@@ -1,0 +1,210 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candlestick Pattern Research</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 20px;
+    }
+    h1, h2 {
+      margin-bottom: 16px;
+    }
+    form label {
+      margin-right: 20px;
+      display: inline-block;
+    }
+    form select, form input[type="date"] {
+      margin-left: 8px;
+      padding: 6px;
+    }
+    form {
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 8px 16px;
+      font-weight: bold;
+      background-color: #2d89ef;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1b5fbd;
+    }
+    .stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .stock-table th, .stock-table td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    .stock-table th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main>
+    <h1>Candlestick Pattern Research</h1>
+
+    <form method="post" action="/candle_stick_research">
+      <label>
+        Interval:
+        <select name="interval">
+          <option value="15m" {% if interval == '15m' %}selected{% endif %}>15 Minutes</option>
+          <option value="1h" {% if interval == '1h' %}selected{% endif %}>1 Hour</option>
+          <option value="1d" {% if interval == '1d' %}selected{% endif %}>1 Day</option>
+          <option value="1wk" {% if interval == '1wk' %}selected{% endif %}>1 Week</option>
+        </select>
+      </label>
+
+      <label>
+        Start Date:
+        <input type="date" name="start_date" value="{{ start_date }}">
+      </label>
+
+      <label>
+        End Date:
+        <input type="date" name="end_date" value="{{ end_date }}">
+      </label>
+
+      <label>
+        Explanation Filter:
+        <select name="selected_explanation" multiple size="4">
+          {% for val in ['Buy stock', 'Sell stock', 'Watch closely', 'Hold stock'] %}
+            <option value="{{ val }}" {% if val in selected_explanations %}selected{% endif %}>{{ val }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <button type="submit">Analyze</button>
+    </form>
+
+    <section class="results">
+      <h2>Filtered Candlestick Results</h2>
+      {% if analysis_results %}
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Company</th>
+              <th>Date</th>
+              <th>Pattern</th>
+              <th>Explanation</th>
+              <th>Suggestion</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for result in analysis_results %}
+              <tr>
+                <td>{{ result.symbol }}</td>
+                <td>{{ result.name }}</td>
+                <td>{{ result.date }}</td>
+                <td>{{ result.pattern }}</td>
+                <td>{{ result.explanation }}</td>
+                <td>{{ result.suggestion }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No matching patterns found for the selected filters.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    {% include 'footer.html' %}
+  </footer>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candlestick Pattern Research</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main>
+    <h1>Candlestick Pattern Research for {{ selected_stock }}</h1>
+
+    <section class="filters">
+      <form method="post" action="/candle_stick_research">
+        <input type="hidden" name="selected_stock" value="{{ selected_stock }}">
+
+        <label>
+          Interval:
+          <select name="interval">
+            <option value="15m" {% if interval == '15m' %}selected{% endif %}>15 Minutes</option>
+            <option value="1h" {% if interval == '1h' %}selected{% endif %}>1 Hour</option>
+            <option value="1d" {% if interval == '1d' %}selected{% endif %}>1 Day</option>
+            <option value="1wk" {% if interval == '1wk' %}selected{% endif %}>1 Week</option>
+          </select>
+        </label>
+
+        <label>
+          Candlestick Patterns:
+          <select name="patterns" multiple size="10">
+            {% for func in pattern_funcs %}
+              <option value="{{ func }}" {% if func in selected_patterns %}selected{% endif %}>{{ func }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <button type="submit">Analyze</button>
+      </form>
+    </section>
+
+    <section class="results">
+      <h2>Analysis Results</h2>
+      {% if analysis_results %}
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Pattern</th>
+              <th>Explanation</th>
+              <th>Suggestion</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for result in analysis_results %}
+              {% if result.suggestion == "Watch closely" %}
+                <tr>
+                  <td>{{ result.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                  <td>{{ result.pattern }}</td>
+                  <td>{{ result.explanation }}</td>
+                  <td>{{ result.suggestion }}</td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No matching patterns found for the selected interval.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    {% include 'footer.html' %}
+  </footer>
+</body>
+</html>

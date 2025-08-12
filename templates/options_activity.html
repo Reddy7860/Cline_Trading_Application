@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Options Activity</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    table.dataframe {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    table.dataframe th, table.dataframe td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+    }
+    table.dataframe th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+    #chartModal {
+      display: none;
+      position: fixed;
+      top: 10%;
+      left: 10%;
+      width: 80%;
+      height: 75%;
+      background: white;
+      border: 2px solid #333;
+      padding: 20px;
+      z-index: 9999;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    #chartModal canvas {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 500px;
+    }
+    .close-btn {
+      float: right;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .chart-btn {
+      cursor: pointer;
+      background: #e8f0fe;
+      border: 1px solid #ccc;
+      padding: 2px 6px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  <main>
+    {% include 'company_tabs.html' %}
+    <form method="get" action="/options_activity">
+      <label>Enter Stock Ticker:</label>
+      <input type="text" name="selected_stock" value="{{ selected_stock }}">
+      <label>Select Expiry:</label>
+      <select name="expiry">
+        {% for expiry in expiry_dates %}
+          <option value="{{ expiry }}" {% if expiry == selected_expiry %}selected{% endif %}>{{ expiry }}</option>
+        {% endfor %}
+      </select>
+      <input type="submit" value="View Options">
+    </form>
+    <h2>Options Activity - {{ selected_stock }} ({{ selected_expiry }})</h2>
+    {% if max_pain %}
+      <p style="font-weight: bold; font-size: 16px; color: #1a73e8;">
+        🔥 Max Pain Strike Price: {{ max_pain }}
+      </p>
+    {% endif %}
+    {% if merged %}
+      <div style="overflow-x:auto;">
+        <table class="dataframe">
+          <thead>
+            <tr>
+              <th colspan="10">CALLS</th>
+              <th rowspan="2">STRIKE</th>
+              <th colspan="10">PUTS</th>
+              <th rowspan="2">📊</th>
+            </tr>
+            <tr>
+              <th>Contract</th><th>Last Trade</th><th>Last Price</th><th>Bid</th><th>Ask</th>
+              <th>Change</th><th>% Change</th><th>IV</th><th>Vol</th><th>OI</th>
+              <th>Contract</th><th>Last Trade</th><th>Last Price</th><th>Bid</th><th>Ask</th>
+              <th>Change</th><th>% Change</th><th>IV</th><th>Vol</th><th>OI</th>
+            </tr>
+          </thead>
+          {% set max_call_vol = (merged | max(attribute='call_volume'))['call_volume'] %}
+          {% set max_put_vol = (merged | max(attribute='put_volume'))['put_volume'] %}
+          {% set max_call_oi = (merged | max(attribute='call_openInterest'))['call_openInterest'] %}
+          {% set max_put_oi = (merged | max(attribute='put_openInterest'))['put_openInterest'] %}
+          <tbody>
+            {% for row in merged %}
+              {% set call_vol_ratio = row['call_volume'] / max_call_vol if max_call_vol > 0 else 0 %}
+              {% set call_oi_ratio = row['call_openInterest'] / max_call_oi if max_call_oi > 0 else 0 %}
+              {% set put_vol_ratio = row['put_volume'] / max_put_vol if max_put_vol > 0 else 0 %}
+              {% set put_oi_ratio = row['put_openInterest'] / max_put_oi if max_put_oi > 0 else 0 %}
+              {% set call_vol_color = 'rgba(0, 128, 255, ' ~ call_vol_ratio ~ ')' %}
+              {% set call_oi_color = 'rgba(128, 0, 255, ' ~ call_oi_ratio ~ ')' %}
+              {% set put_vol_color = 'rgba(0, 128, 255, ' ~ put_vol_ratio ~ ')' %}
+              {% set put_oi_color = 'rgba(128, 0, 255, ' ~ put_oi_ratio ~ ')' %}
+
+              <tr>
+                <td>{{ row['call_contractSymbol'] }}</td>
+                <td>{{ row['call_lastTradeDate'] }}</td>
+                <td>{{ row['call_lastPrice'] }}</td>
+                <td>{{ row['call_bid'] }}</td>
+                <td>{{ row['call_ask'] }}</td>
+                <td style="color: {{ 'green' if row['call_change']|float > 0 else 'red' if row['call_change']|float < 0 else 'black' }}">{{ row['call_change'] }}</td>
+                <td style="color: {{ 'green' if row['call_percentChange']|float > 0 else 'red' if row['call_percentChange']|float < 0 else 'black' }}">{{ row['call_percentChange'] }}</td>
+                <td>{{ row['call_impliedVolatility'] }}</td>
+                <td style="background-color: {{ call_vol_color }}">{{ row['call_volume'] }}</td>
+                <td style="background-color: {{ call_oi_color }}">{{ row['call_openInterest'] }}</td>
+                <td><strong>{{ row['call_strike'] or row['put_strike'] }}</strong></td>
+                <td>{{ row['put_contractSymbol'] }}</td>
+                <td>{{ row['put_lastTradeDate'] }}</td>
+                <td>{{ row['put_lastPrice'] }}</td>
+                <td>{{ row['put_bid'] }}</td>
+                <td>{{ row['put_ask'] }}</td>
+                <td style="color: {{ 'green' if row['put_change']|float > 0 else 'red' if row['put_change']|float < 0 else 'black' }}">{{ row['put_change'] }}</td>
+                <td style="color: {{ 'green' if row['put_percentChange']|float > 0 else 'red' if row['put_percentChange']|float < 0 else 'black' }}">{{ row['put_percentChange'] }}</td>
+                <td>{{ row['put_impliedVolatility'] }}</td>
+                <td style="background-color: {{ put_vol_color }}">{{ row['put_volume'] }}</td>
+                <td style="background-color: {{ put_oi_color }}">{{ row['put_openInterest'] }}</td>
+                <td><button class="chart-btn" onclick="openChart('{{ row['call_strike'] }}', '{{ row['call_contractSymbol'] }}', '{{ row['put_contractSymbol'] }}')">📈</button></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No options data available for this expiry.</p>
+    {% endif %}
+    <h3 style="margin-top: 30px;">Max Pain Visualization</h3>
+    <canvas id="painChart" style="width: 100%; max-height: 400px;"></canvas>
+    <script>
+      const painData = {
+        labels: {{ pain_chart.strikes | tojson }},
+        datasets: [
+          {
+            label: 'Call Pain',
+            data: {{ pain_chart.call_pain | tojson }},
+            backgroundColor: 'rgba(255, 99, 132, 0.6)', // red
+            stack: 'pain'
+          },
+          {
+            label: 'Put Pain',
+            data: {{ pain_chart.put_pain | tojson }},
+            backgroundColor: 'rgba(0, 200, 0, 0.6)', // green
+            stack: 'pain'
+          },
+          {
+            label: 'Total Pain',
+            data: {{ pain_chart.total_pain | tojson }},
+            type: 'line',
+            borderColor: 'rgba(0, 123, 255, 1)', // blue line
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3,
+            pointRadius: 0
+          }
+        ]
+      };
+
+      const painConfig = {
+        type: 'bar',
+        data: painData,
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Max Pain by Strike Price'
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: $${context.parsed.y.toLocaleString()}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: 'Strike Price'
+              },
+              stacked: true
+            },
+            y: {
+              title: {
+                display: true,
+                text: 'Pain ($)'
+              },
+              stacked: true
+            }
+          }
+        }
+      };
+
+      new Chart(document.getElementById('painChart'), painConfig);
+    </script>
+  </main>
+  <div id="chartModal">
+    <span class="close-btn" onclick="document.getElementById('chartModal').style.display='none'">❌</span>
+    <h3>Strike Chart: <span id="modalStrike"></span></h3>
+    <canvas id="strikeChart"></canvas>
+  </div>
+  {% include 'footer.html' %}
+  <script>
+    function openChart(strike, callSymbol, putSymbol) {
+      document.getElementById('chartModal').style.display = 'block';
+      document.getElementById('modalStrike').innerText = strike;
+
+      const encodedCall = encodeURIComponent(callSymbol);
+      const encodedPut = encodeURIComponent(putSymbol);
+
+      fetch(`/get_option_chart_data?call=${encodedCall}&put=${encodedPut}`)
+        .then(response => response.json())
+        .then(data => {
+          const ctx = document.getElementById('strikeChart').getContext('2d');
+
+          if (window.strikeChart && typeof window.strikeChart.destroy === 'function') {
+            window.strikeChart.destroy();
+          }
+
+          if (!data.timestamps?.length || !data.calls?.length || !data.puts?.length) {
+            console.error("Invalid or empty data:", data);
+            return;
+          }
+
+          window.strikeChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: data.timestamps,
+              datasets: [
+                {
+                  label: 'Calls',
+                  data: data.calls,
+                  borderColor: 'blue',
+                  backgroundColor: 'rgba(0,0,255,0.1)',
+                  fill: true,
+                  tension: 0.4
+                },
+                {
+                  label: 'Puts',
+                  data: data.puts,
+                  borderColor: 'purple',
+                  backgroundColor: 'rgba(128,0,128,0.1)',
+                  fill: true,
+                  tension: 0.4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'top'
+                },
+                tooltip: {
+                  mode: 'index',
+                  intersect: false
+                }
+              },
+              interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+              },
+              scales: {
+                x: {
+                  title: {
+                    display: true,
+                    text: 'Date'
+                  }
+                },
+                y: {
+                  title: {
+                    display: true,
+                    text: 'Price ($)'
+                  }
+                }
+              }
+            }
+          });
+        })
+        .catch(error => {
+          console.error('Error loading chart data:', error);
+        });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traditional Signals</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css">
+</head>
+<body>
+  {% include 'header.html' %}
+  <main>
+    {% include 'company_tabs.html' %}
+
+    <section class="filters">
+      <form method="get" action="/traditional_signals">
+        <input type="hidden" name="selected_stock" value="{{ selected_stock }}">
+        <label>
+          Date:
+          <input type="date" name="selected_date" value="{{ selected_date }}" max="{{ max_date }}">
+        </label>
+        <button type="submit">Load</button>
+      </form>
+    </section>
+
+    <section class="chart">
+      <h2>Traditional Signals for {{ selected_stock }}</h2>
+      <div class="table-container">
+        {% if data_html %}
+          {{ data_html|safe }}
+        {% else %}
+          <p>No data for {{ selected_date or 'selected date' }}.</p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    {% include 'footer.html' %}
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('#signals_table').DataTable({
+        pageLength: 10,
+        lengthMenu: [10, 25, 50, 100],
+        order: [[0, 'desc']],
+        autoWidth: true,
+        scrollX: true
+      });
+    });
+  </script>
+
+</body>
+</html>

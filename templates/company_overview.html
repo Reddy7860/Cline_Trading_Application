@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Overview</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+<main>
+    <form action="/valuation" method="GET">
+        <input type="text" id="stock_ticker" name="selected_stock" placeholder="Enter Stock Ticker" value="AAPL">
+        <input type="submit" value="Get Valuation">
+    </form>
+    <nav class="nav-links">
+        <a href="/valuation?selected_stock={{ request.args.get('selected_stock', 'AAPL') }}">Valuation</a>
+        <a href="/historical_data">Historical Data</a>
+        <a href="/news_data">News Data</a>
+        <a href="/options_activity">Options Activity</a>
+    </nav>
+    <div>
+        <h2>Welcome to the Company Overview page!</h2>
+        <p>Select a tab to view more information. This page is currently under construction.</p>
+    </div>
+    {% include 'company_tabs.html' with context %}
+</main>
+
+<footer class="footer">
+  {% include 'footer.html' %}
+</footer>
+
+</body>
+</html>

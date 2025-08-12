@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Financials</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <main>
+    {% include 'company_tabs.html' %}
+    <form method="get" action="/financials">
+      <input type="text" name="selected_stock" value="{{ selected_stock }}" />
+      <select name="view">
+        <option value="annual" {% if view_type == 'annual' %}selected{% endif %}>Annual</option>
+        <option value="quarterly" {% if view_type == 'quarterly' %}selected{% endif %}>Quarterly</option>
+      </select>
+      <input type="submit" value="View Financials">
+    </form>
+
+    <section class="fundamental-commentary">
+      <h3>📋 Chartered Accountant’s Commentary</h3>
+      <p style="max-width: 900px; font-size: 15px;">{{ commentary | safe }}</p>
+    </section>
+
+    <h2>{{ view_type.capitalize() }} Income Statement - {{ selected_stock }}</h2>
+    {% if income_df is not none and not income_df.empty %}
+      <div style="overflow-x: auto;">
+        <table class="dataframe">
+          <thead>
+            <tr>
+              <th>Breakdown</th>
+              {% for col in income_df.columns if col != 'Period' %}
+              <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for index, row in income_df.iterrows() %}
+              <tr>
+                <td>{{ row['Period'] }}</td>
+                {% for col in income_df.columns if col != 'Period' %}
+                <td>{{ "{:,.0f}".format(row[col]) if row[col]==row[col] else 'N/A' }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No income statement data available.</p>
+    {% endif %}
+
+    <h2>{{ view_type.capitalize() }} Balance Sheet - {{ selected_stock }}</h2>
+    {% if balance_df is not none and not balance_df.empty %}
+      <div style="overflow-x: auto;">
+        <table class="dataframe">
+          <thead>
+            <tr>
+              <th>Breakdown</th>
+              {% for col in balance_df.columns if col != 'Period' %}
+              <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for index, row in balance_df.iterrows() %}
+              <tr>
+                <td>{{ row['Period'] }}</td>
+                {% for col in balance_df.columns if col != 'Period' %}
+                <td>{{ "{:,.0f}".format(row[col]) if row[col]==row[col] else 'N/A' }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No balance sheet data available.</p>
+    {% endif %}
+
+    <h2>{{ view_type.capitalize() }} Cash Flow - {{ selected_stock }}</h2>
+    {% if cashflow_df is not none and not cashflow_df.empty %}
+      <div style="overflow-x: auto;">
+        <table class="dataframe">
+          <thead>
+            <tr>
+              <th>Breakdown</th>
+              {% for col in cashflow_df.columns if col != 'Period' %}
+              <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for index, row in cashflow_df.iterrows() %}
+              <tr>
+                <td>{{ row['Period'] }}</td>
+                {% for col in cashflow_df.columns if col != 'Period' %}
+                <td>{{ "{:,.0f}".format(row[col]) if row[col]==row[col] else 'N/A' }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>No cash flow data available.</p>
+    {% endif %}
+  </main>
+
+  <footer class="footer">
+    {% include 'footer.html' %}
+  </footer>
+</body>
+</html>

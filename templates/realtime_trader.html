@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Real-Time Trader</title>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 1rem; }
+    .panel { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .panel h2 { margin-top: 0; }
+    .field { margin: .5rem 0; }
+    label { display: block; margin-bottom: .25rem; font-weight: bold; }
+    input, select, button { padding: .5rem; width: 100%; box-sizing: border-box; }
+    .flex { display: flex; gap: 1rem; }
+    .flex > div { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Live {{ symbol }} Trader</h1>
+  <canvas id="chart" height="200"></canvas>
+
+  <div class="flex">
+    <!-- Buy Panel -->
+    <div class="panel">
+<h2>Buy {{ symbol }}</h2>
+      <div class="field">
+        <label for="buy-type">Order Type</label>
+        <select id="buy-type">
+          <option value="market">Market</option>
+          <option value="limit">Limit</option>
+          <option value="stop_loss">Stop-loss</option>
+          <option value="stop_limit">Stop-limit</option>
+          <option value="trailing_stop">Trailing stop</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buy-qty">Quantity</label>
+        <input id="buy-qty" type="number" min="1" value="1"/>
+      </div>
+      <div class="field" id="buy-price-field">
+        <label for="buy-price">Price</label>
+        <input id="buy-price" type="number" min="0" step="0.01" placeholder="e.g. 195.00"/>
+      </div>
+      <button id="buy-btn">Place Buy Order</button>
+      <div id="buy-status"></div>
+    </div>
+
+    <!-- Sell Panel -->
+    <div class="panel">
+<h2>Sell {{ symbol }}</h2>
+      <div class="field">
+        <label for="sell-type">Order Type</label>
+        <select id="sell-type">
+          <option value="market">Market</option>
+          <option value="limit">Limit</option>
+          <option value="stop_loss">Stop-loss</option>
+          <option value="stop_limit">Stop-limit</option>
+          <option value="trailing_stop">Trailing stop</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sell-qty">Quantity</label>
+        <input id="sell-qty" type="number" min="1" value="1"/>
+      </div>
+      <div class="field" id="sell-price-field">
+        <label for="sell-price">Price</label>
+        <input id="sell-price" type="number" min="0" step="0.01" placeholder="e.g. 200.00"/>
+      </div>
+      <button id="sell-btn">Place Sell Order</button>
+      <div id="sell-status"></div>
+    </div>
+  </div>
+
+  <script>const SYMBOL="{{ symbol }}";</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

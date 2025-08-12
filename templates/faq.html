@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Titania Traders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+        <main class="main-content">
+            <section class="faq-container">
+                <div class="faq-item">
+                    <h2>What is Titania Traders?</h2>
+                    <p>Titania Traders is a trade management system that mimics human-like logic using ML for stress-free decision making.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h2>How does AI Trading work?</h2>
+                    <p>Our AI trading algorithms analyze market data and execute trades automatically based on predefined strategies.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            {% include 'footer.html' %}
+        </footer>
+</body>
+</html>

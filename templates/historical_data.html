@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Historical Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Plotly.js will be loaded by the graph_div snippet -->
+</head>
+<body>
+  {% include 'header.html' %}
+  <main>
+    {% include 'company_tabs.html' %}
+
+    <section class="filters">
+      <form method="get" action="/historical_data">
+        <!-- preserve selected_stock across reloads -->
+        <input type="hidden" name="selected_stock" value="{{ selected_stock }}">
+        <label>
+          From:
+          <input type="date" name="start_date" value="{{ start_date }}">
+        </label>
+        <label>
+          To:
+          <input type="date" name="end_date" value="{{ end_date }}">
+        </label>
+        <button type="submit">Load</button>
+      </form>
+    </section>
+
+    <section class="chart">
+      <h2>Historical Data for {{ selected_stock }}</h2>
+      <!-- injected Plotly graph or “no data” message -->
+      {{ graph_div|safe }}
+    </section>
+  </main>
+
+  <footer class="footer">
+    {% include 'footer.html' %}
+  </footer>
+</body>
+</html>

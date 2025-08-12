@@ -1,0 +1,276 @@
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+table.dataframe, .dataframe th, .dataframe td {
+  border: none;
+  border-bottom: 1px solid #C8C8C8;
+  border-collapse: collapse;
+  text-align:left;
+  padding: 10px;
+  margin-bottom: 40px;
+  font-size: 0.9em;
+}
+
+.market-signals th {
+    background-color: #add8e6;
+    color: white;
+}
+
+tr:nth-child(odd)		{ background-color:#eee; }
+tr:nth-child(even)	{ background-color:#fff; }
+
+tr:hover            { background-color: #ffff99;}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  order: 1; /* Place the logo in the middle */
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  margin-left: 0;
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 18px;
+  order: 0; /* Place the nav links on the sides */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-size: 16px;
+  padding: 8px 12px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+}
+
+.nav-links .active {
+  color: red;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+.blog-card {
+  background: #EFEDE0;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #73A58B;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: #4e4e4e;
+  margin-top: 6px;
+}
+
+.show-more-wrapper {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.show-more {
+  padding: 10px 20px;
+  background: #53A100;
+  color: white;
+  border: none;
+  border-radius: 23px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+  background: #f9f9f9;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  max-width: 600px;
+}
+
+.footer-logo {
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #555;
+}
+
+.social-icons span {
+  margin-right: 10px;
+}
+
+.footer-right {
+  display: flex;
+  gap: 40px;
+}
+
+.footer-section p,
+.newsletter small {
+  font-size: 12px;
+  color: #555;
+}
+
+.newsletter input {
+  padding: 5px;
+  margin-top: 10px;
+  margin-right: 5px;
+  border: 1px solid #ccc;
+}
+
+.newsletter button {
+  padding: 5px 10px;
+  background: #53A100;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Volume Profile Styles */
+.contact-form .form-group input,
+.contact-form .form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Updated navbar for black banner look */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #000; /* black background */
+  padding: 12px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+}
+
+.navbar .logo {
+  height: 38px;
+  margin-right: 35px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 10px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #1db954; /* green hover effect like reference */
+}
+
+.nav-links a.active {
+  color: #00ff00; /* bright green for active item */
+  border-bottom: 2px solid #00ff00;
+}
+
+.info-box {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 30px auto;
+  max-width: 800px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.info-box p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+/* Optional CSS Fix for Wide Table */
+.dataframe {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.dataframe th, .dataframe td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  white-space: nowrap;
+}
+.dataframe th {
+  background-color: #f2f2f2;
+  text-align: left;
+}
+
+.fundamental-commentary {
+  background: #f6f9fc;
+  padding: 20px 30px;
+  border-left: 4px solid #007bff;
+  margin: 20px 0;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Style Suggestion (optional for tabs) */
+.sub-tabs {
+  margin-top: 20px;
+  gap: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sub-tabs a {
+  color: #ccc;
+  padding: 6px 10px;
+  background: #222;
+  border-radius: 5px;
+}
+.sub-tabs a:hover {
+  background: #333;
+  color: #fff;
+}

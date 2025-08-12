@@ -1,0 +1,18 @@
+<form action="/valuation" method="GET">
+    <input type="text" id="stock_ticker" name="selected_stock" placeholder="Enter Stock Ticker" value="{{ selected_stock or request.args.get('selected_stock', 'AAPL') }}">
+    <input type="submit" value="Get Valuation">
+</form>
+
+<nav class="nav-links sub-tabs">
+    <a href="/valuation?selected_stock={{ selected_stock }}">Valuation</a>
+    <a href="/historical_data?selected_stock={{ selected_stock }}">Historical Data</a>
+    <a href="/news_data?selected_stock={{ selected_stock }}">News Data</a>
+    <a href="/options_activity?selected_stock={{ selected_stock }}">Options Activity</a>
+    <a href="/financials?selected_stock={{ selected_stock }}">Financials</a>
+    <a href="/realtime_trader?selected_stock={{ selected_stock }}">Realtime Trader</a>
+    <a href="/candle_stick_research?selected_stock={{ selected_stock }}">Candle Stick Pattern</a>
+    <a href="/traditional_signals?selected_stock={{ selected_stock }}">Traditional Signals</a>
+    <a href="/historical_traditional_signals?selected_stock={{ selected_stock }}">Historical Traditional Signals</a>
+    <a href="/news_sentiment?selected_stock={{ selected_stock }}">News Sentiment Analysis</a>
+    <a href="/ict_trading?selected_stock={{ selected_stock }}">ICT_TRADING</a>
+</nav>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valuation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+<main>
+    {% include 'company_tabs.html' %}
+    <div>
+        <h2>Valuation for {{ selected_stock }}</h2>
+        {% if data %}
+            <div class="info-box">
+                <p><strong>About:</strong> {{ data['About'] }}</p>
+                <p><strong>CEO:</strong> {{ data['CEO'] }}</p>
+                <p><strong>Employees:</strong> {{ data['Employees'] }}</p>
+                <p><strong>Headquarters:</strong> {{ data['Headquarters'] }}</p>
+                <p><strong>Founded:</strong> {{ data['Founded'] }}</p>
+                <p><strong>Market Cap:</strong> {{ data['Market Cap'] }}</p>
+                <p><strong>PE Ratio:</strong> {{ data['PE Ratio'] }}</p>
+                <p><strong>Avg Volume:</strong> {{ data['Avg Volume'] }}</p>
+                <p><strong>High Today:</strong> {{ data['High Today'] }}</p>
+                <p><strong>Low Today:</strong> {{ data['Low Today'] }}</p>
+                <p><strong>Open Price:</strong> {{ data['Open Price'] }}</p>
+                <p><strong>Volume:</strong> {{ data['Volume'] }}</p>
+                <p><strong>52 Week High:</strong> {{ data['52 Week High'] }}</p>
+                <p><strong>52 Week Low:</strong> {{ data['52 Week Low'] }}</p>
+            </div>
+        {% else %}
+            <p>No data available for {{ selected_stock }}.</p>
+        {% endif %}
+    </div>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>
